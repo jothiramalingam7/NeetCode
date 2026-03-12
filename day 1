@@ -1,0 +1,63 @@
+1)Append Characters to String to Make Subsequence
+
+  solution: 
+public class Solution {
+    public int appendCharacters(String s, String t) {
+        int i = 0, j = 0;
+
+        while (i < s.length() && j < t.length()) {
+            if (s.charAt(i) == t.charAt(j)) {
+                i++;
+                j++;
+            } else {
+                i++;
+            }
+        }
+        return t.length() - j;
+    }
+}
+
+
+2) Length Of Last Word
+  solution:
+
+  public class Solution {
+    public int lengthOfLastWord(String s) {
+        int length = 0, i = 0;
+        while (i < s.length()) {
+            if (s.charAt(i) == ' ') {
+                while (i < s.length() && s.charAt(i) == ' ') {
+                    i++;
+                }
+                if (i == s.length()) {
+                    return length;
+                }
+                length = 0;
+            } else {
+                length++;
+                i++;
+            }
+        }
+        return length;
+    }
+}
+
+
+3)  Max Consecutive Ones
+
+  solution :
+
+public class Solution {
+    public int findMaxConsecutiveOnes(int[] nums) {
+        int n = nums.length, res = 0;
+        for (int i = 0; i < n; i++) {
+            int cnt = 0;
+            for (int j = i; j < n; j++) {
+                if (nums[j] == 0) break;
+                cnt++;
+            }
+            res = Math.max(res, cnt);
+        }
+        return res;
+    }
+}
